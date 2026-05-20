@@ -117,6 +117,33 @@ Expose any saved connection to MCP clients (Claude Desktop, Cursor, custom agent
   <img src="assets/mcp-logs.png" alt="MCP activity log" width="100%">
 </p>
 
+### MCP Quickstart
+
+```json
+// In Claude Desktop: Settings → Developer → Edit Config
+{
+  "mcpServers": {
+    "gridex": {
+      "command": "/Applications/Gridex.app/Contents/MacOS/Gridex",
+      "args": ["--mcp"],
+      "env": {}
+    }
+  }
+}
+```
+
+After connecting Gridex to Claude Desktop, available tools:
+
+| Tool | Description |
+|---|---|
+| `list_connections` | Show all saved database connections |
+| `list_schemas` | List schemas (databases) in a connection |
+| `list_tables` | List tables in a schema |
+| `describe_table` | Show columns, types, indexes for a table |
+| `query` | Run a read-only SQL query |
+
+For full setup instructions, see the [Gridex docs](https://docs.gridex.app/mcp). For troubleshooting, see [SECURITY.md](SECURITY.md).
+
 Every tool invocation lands in the activity log with tier, SQL, duration, row count, and approval state — so you can answer *"what did the agent do last night?"* without guessing.
 
 ---
